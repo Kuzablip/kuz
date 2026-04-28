@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>РЕТРО ВЕСТНИК</title>
+  <link rel="stylesheet" href="kuz.css" />
+  <style>
+    /* Добавленный цветовой дизайн */
+    body {
+      background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+      font-family: 'Arial', sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .site-header {
+      background: linear-gradient(90deg, #ff4500, #ffa500);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .header-tape {
+      background: #000;
+      color: #fff;
+      padding: 10px;
+      font-weight: bold;
+      animation: scroll 10s linear infinite;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .main-nav {
+      background: #333;
+      padding: 10px;
+    }
+    .nav-btn {
+      background: #555;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: #ff4500;
+    }
+    .search-bar {
+      background: #fff;
+      padding: 10px;
+      display: none;
+    }
+    .search-bar.open {
+      display: block;
+    }
+    .main-content {
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .featured-article {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .article-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    .site-footer {
+      background: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .modal-overlay {
+      background: rgba(0,0,0,0.8);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 90%;
+    }
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff4500;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+    }
+    .scroll-top.visible {
+      display: block;
+    }
+    /* Дополнительные стили для интерактивности */
+    .read-btn {
+      background: #ff4500;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .read-btn:hover {
+      background: #e03e00;
+    }
+    .read-btn.small {
+      padding: 5px 10px;
+      font-size: 0.9em;
+    }
+    .footer-btn {
+      background: #ff4500;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .footer-btn:hover {
+      background: #e03e00;
+    }
+    .section-heading {
+      color: #ff4500;
+      margin-bottom: 20px;
+    }
+    .section-placeholder {
+      color: #666;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="site-header">
+    <div class="header-tape">⚡ СВЕЖИЕ НОВОСТИ ⚡ ГОРЯЧИЕ ФАКТЫ ⚡ ЧИТАЙ СЕЙЧАС ⚡</div>
+    <div class="header-main">
+      <div class="header-date" id="current-date"></div>
+      <h1 class="site-title">РЕТРО ВЕСТНИК</h1>
+      <div class="header-issue">Выпуск №42 · Цена: Бесплатно</div>
+    </div>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="main-nav">
+      <button class="nav-btn active" onclick="showSection('home')">ГЛАВНАЯ</button>
+      <button class="nav-btn" onclick="showSection('politics')">ПОЛИТИКА</button>
+      <button class="nav-btn" onclick="showSection('tech')">ТЕХНОЛОГИИ</button>
+      <button class="nav-btn" onclick="showSection('culture')">КУЛЬТУРА</button>
+      <button class="nav-btn" onclick="showSection('sport')">СПОРТ</button>
+      <button class="nav-btn search-btn" onclick="toggleSearch()">🔍 ПОИСК</button>
+    </nav>
+
+    <!-- СТРОКА ПОИСКА -->
+    <div class="search-bar" id="searchBar">
+      <input type="text" id="searchInput" placeholder="Введите запрос..." oninput="filterArticles()" />
+      <button onclick="toggleSearch()">✕</button>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="main-content">
+
+    <!-- ГЛАВНАЯ СЕКЦИЯ -->
+    <section id="home" class="section active">
+
+      <!-- ГЛАВНАЯ НОВОСТЬ -->
+      <div class="featured-article">
+        <img src="https://via.placeholder.com/800x400/ff4500/ffffff?text=Главная+Новость" alt="Главная новость" style="width:100%; border-radius:10px; margin-bottom:20px;">
+        <div class="featured-label">⭐ ГЛАВНАЯ НОВОСТЬ ДНЯ</div>
+        <h2 class="featured-title">Учёные открыли способ читать мысли через шляпу из фольги</h2>
+        <p class="featured-desc">После десятилетий исследований международная группа учёных наконец-то доказала, что классические шляпы из фольги работают не так, как все думали. Результаты шокировали весь научный мир и вызвали волну споров на всех континентах.</p>
+        <div class="featured-meta">
+          <span>✍️ Иван Новиков</span>
+          <span>📅 28 апреля 2026</span>
+          <span>👁️ 14,892 просмотра</span>
+        </div>
+        <button class="read-btn" onclick="openModal('featured')">ЧИТАТЬ ПОЛНОСТЬЮ →</button>
+      </div>
+
+      <!-- СЕТКА СТАТЕЙ -->
+      <div class="articles-grid" id="articlesGrid">
+
+        <article class="article-card" data-category="tech" data-title="Робот научился готовить борщ" onclick="openModal('robot')">
+          <img src="https://via.placeholder.com/300x200/00ff00/000000?text=Робот+Борщ" alt="Робот готовит борщ" style="width:100%; border-radius:10px; margin-bottom:10px;">
+          <div class="card-category">ТЕХНОЛОГИИ</div>
+          <h3>Робот научился готовить борщ лучше бабушки</h3>
+          <p>Новый кулинарный ИИ прошёл слепой тест среди 500 домохозяек и победил с результатом 94%.</p>
+          <div class="card-meta">
+            <span>🤖 Техно-Ред.</span>
+            <span>👁️ 3,210</span>
+          </div>
+          <button class="read-btn small" onclick="openModal('robot')">ЧИТАТЬ →</button>
+        </article>
+
+        <article class="article-card" data-category="culture" data-title="Мода на носки с сандалиями" onclick="openModal('fashion')">
+          <img src="https://via.placeholder.com/300x200/ff69b4/ffffff?text=Мода+Носки" alt="Носки с сандалиями" style="width:100%; border-radius:10px; margin-bottom:10px;">
+          <div class="card-category">КУЛЬТУРА</div>
+          <h3>Носки с сандалиями признаны высокой модой в Париже</h3>
+          <p>Парижская неделя моды перевернула представления об элегантности. Дизайнеры в восторге.</p>
+          <div class="card-meta">
+            <span>👗 Алина Мод</span>
+            <span>👁️ 7,554</span>
+          </div>
+          <button class="read-btn small" onclick="openModal('fashion')">ЧИТАТЬ →</button>
+        </article>
+
+        <article class="article-card" data-category="sport" data-title="Шахматист выиграл марафон" onclick="openModal('chess')">
+          <img src="https://via.placeholder.com/300x200/0000ff/ffffff?text=Шахматы+Марафон" alt="Шахматист бежит" style="width:100%; border-radius:10px; margin-bottom:10px;">
+          <div class="card-category">СПОРТ</div>
+          <h3>Чемпион по шахматам выиграл марафон, обдумывая ходы на бегу</h3>
+          <p>42 километра за 3 часа и новая теория о связи физической выносливости и умственных способностей.</p>
+          <div class="card-meta">
+            <span>♟️ Спорт-Ред.</span>
+            <span>👁️ 5,001</span>
+          </div>
+          <button class="read-btn small" onclick="openModal('chess')">ЧИТАТЬ →</button>
+        </article>
+
+        <article class="article-card" data-category="politics" data-title="Мэр города запретил понедельник" onclick="openModal('monday')">
+          <img src="https://via.placeholder.com/300x200/800080/ffffff?text=Запрет+Понедельника" alt="Мэр подписывает указ" style="width:100%; border-radius:10px; margin-bottom:10px;">
+          <div class="card-category">ПОЛИТИКА</div>
+          <h3>Мэр маленького города официально запретил понедельники</h3>
+          <p>Указ подписан, жители ликуют. Экономисты предупреждают о последствиях для рабочей недели.</p>
+          <div class="card-meta">
+            <span>🏛️ Полит-Ред.</span>
+            <span>👁️ 11,234</span>
+          </div>
+          <button class="read-btn small" onclick="openModal('monday')">ЧИТАТЬ →</button>
+        </article>
+
+        <article class="article-card" data-category="tech" data-title="WiFi теперь работает под водой" onclick="openModal('wifi')">
+          <img src="https://via.placeholder.com/300x200/008000/ffffff?text=WiFi+Под+Водой" alt="WiFi под водой" style="width:100%; border-radius:10px; margin-bottom:10px;">
+          <div class="card-category">ТЕХНОЛОГИИ</div>
+          <h3>Инженеры создали WiFi, работающий на глубине 200 метров</h3>
+          <p>Рыбы теперь тоже могут смотреть стримы. Акулы уже зарегистрировались в TikTok.</p>
+          <div class="card-meta">
+            <span>📡 Инженер.</span>
+            <span>👁️ 9,876</span>
+          </div>
+          <button class="read-btn small" onclick="openModal('wifi')">ЧИТАТЬ →</button>
+        </article>
+
+        <article class="article-card" data-category="culture" data-title="Кот стал директором библиотеки" onclick="openModal('cat')">
+          <img src="https://via.placeholder.com/300x200/ffa500/000000?text=Кот+Директор" alt="Кот в библиотеке" style="width:100%; border-radius:10px; margin-bottom:10px;">
+          <div class="card-category">КУЛЬТУРА</div>
+          <h3>Кот официально назначен директором городской библиотеки</h3>
+          <p>Мурзик уже третий год живёт в читальном зале. Читатели проголосовали единогласно.</p>
+          <div class="card-meta">
+            <span>🐱 Культ-Ред.</span>
+            <span>👁️ 22,001</span>
+          </div>
+          <button class="read-btn small" onclick="openModal('cat')">ЧИТАТЬ →</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- СЕКЦИИ КАТЕГОРИЙ -->
+    <section id="politics" class="section">
+      <h2 class="section-heading">🏛️ ПОЛИТИКА</h2>
+      <img src="https://via.placeholder.com/600x300/dc143c/ffffff?text=Политика" alt="Политика" style="width:100%; border-radius:10px; margin-bottom:20px;">
+      <p class="section-placeholder">Здесь будут политические новости. Нажмите «Главная» чтобы вернуться.</p>
+      <button class="read-btn" onclick="showSection('home')">← НАЗАД</button>
+    </section>
+
+    <section id="tech" class="section">
+      <h2 class="section-heading">💻 ТЕХНОЛОГИИ</h2>
+      <img src="https://via.placeholder.com/600x300/00ced1/ffffff?text=Технологии" alt="Технологии" style="width:100%; border-radius:10px; margin-bottom:20px;">
+      <p class="section-placeholder">Здесь будут новости технологий. Нажмите «Главная» чтобы вернуться.</p>
+      <button class="read-btn" onclick="showSection('home')">← НАЗАД</button>
+    </section>
+
+    <section id="culture" class="section">
+      <h2 class="section-heading">🎭 КУЛЬТУРА</h2>
+      <img src="https://via.placeholder.com/600x300/daa520/ffffff?text=Культура" alt="Культура" style="width:100%; border-radius:10px; margin-bottom:20px;">
+      <p class="section-placeholder">Здесь будут культурные новости. Нажмите «Главная» чтобы вернуться.</p>
+      <button class="read-btn" onclick="showSection('home')">← НАЗАД</button>
+    </section>
+
+    <section id="sport" class="section">
+      <h2 class="section-heading">⚽ СПОРТ</h2>
+      <img src="https://via.placeholder.com/600x300/32cd32/ffffff?text=Спорт" alt="Спорт" style="width:100%; border-radius:10px; margin-bottom:20px;">
+      <p class="section-placeholder">Здесь будут спортивные новости. Нажмите «Главная» чтобы вернуться.</p>
+      <button class="read-btn" onclick="showSection('home')">← НАЗАД</button>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div>
+        <h4>О НАС</h4>
+        <p>РЕТРО ВЕСТНИК — независимое издание с 1924 года. Пишем правду, даже если она смешная.</p>
+      </div>
+      <div>
+        <h4>РУБРИКИ</h4>
+        <p>Политика · Технологии · Культура · Спорт · Наука · Юмор</p>
+      </div>
+      <div>
+        <h4>КОНТАКТЫ</h4>
+        <p>retro@vestnik.ru<br/>+7 (800) 555-РЕТРО</p>
+        <button class="footer-btn" onclick="alert('Подписка оформлена! 📰')">ПОДПИСАТЬСЯ</button>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 РЕТРО ВЕСТНИК · Все права защищены · Перепечатка без спроса приветствуется</div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-category" id="modalCategory"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <img id="modalImage" style="width:100%; max-width:400px; margin:20px 0;" />
+      <div class="modal-body" id="modalBody"></div>
+      <button class="read-btn" onclick="closeModal()">← ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <!-- КНОПКА НАВЕРХ -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
